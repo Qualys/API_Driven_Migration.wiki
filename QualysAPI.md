@@ -8,13 +8,15 @@ Class to simplify the making and handling of API calls to the Qualys platform
 
 ## Class Members
 
-server          : String  : The FQDN of the API server (with [https://](https://) prefix)
-user            : String  : The username of an API user in the subscription
-password        : String  : The password of the API user
-proxy           : String  : The FQDN of the proxy server to be used for connections (with [https://](https://) prefix)
-debug           : Boolean : If True, will output debug information to the console during member function execution
-enableProxy     : Boolean : If True will force connections via the proxy defined in the ‘proxy’ class member
-callCount       : Integer : The number of API calls made during the life of the API object
+Parameter | Type | Description
+|--- |--- |--- |
+server | String  | The FQDN of the API server (with https:// prefix)
+user | String  | The username of an API user in the subscription
+password | String  | The password of the API user
+proxy | String  | The FQDN of the proxy server to be used for connections (with https:// prefix)
+debug | Boolean | If True, will output debug information to the console during member function execution
+enableProxy | Boolean | If True will force connections via the proxy defined in the ‘proxy’ class member
+callCount  | Integer | The number of API calls made during the life of the API object
 
 ## Class Methods
 
@@ -79,17 +81,17 @@ makeCall(url, payload, headers, retryCount)
 
 > Example :
 
->     api = QualysAPI(svr=’[https://qualysapi.qualys.com](https://qualysapi.qualys.com)’,
+`     api = QualysAPI(
+         svr=’[https://qualysapi.qualys.com](https://qualysapi.qualys.com)’,
+         usr=’username’,
+         passwd=’password’,
+         proxy=’[https://proxy.internal](https://proxy.internal)’,
+         enableProxy = True,
+         debug=False)
 
->         usr=’username’,
->         passwd=’password’,
->         proxy=’[https://proxy.internal](https://proxy.internal)’,
->         enableProxy = True,
->         debug=False)
+     fullurl = ‘%s/full/path/to/api/call’ % api.url
 
->     fullurl = ‘%s/full/path/to/api/call’ % api.url
-
->     api.makeCall(url=fullURL, payload=’’, headers={‘X-Requested-With’: ‘python3’})
+     api.makeCall(url=fullURL, payload=’’, headers={‘X-Requested-With’: ‘python3’})`
 
 
 #### \__init__(svr='', usr='', passwd='', proxy='', enableProxy=False, debug=False)
